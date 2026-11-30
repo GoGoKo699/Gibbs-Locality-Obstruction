@@ -25,19 +25,19 @@ The constants are uniform in the total number of sites for bounded update size, 
 
 ## A local expansion with a volume-independent remainder
 
-Write $`H=H_0+h`$ and $`\sigma_0=e^{-\beta H_0}/\operatorname{Tr}(e^{-\beta H_0})`$. The coefficient of $`\beta^k`$ in the ordered expansion of the numerator $`N=e^{-\beta(H_0+h)}/\operatorname{Tr}(e^{-\beta H_0})`$, with $`\sigma_0`$ evaluated at the current $`\beta`$, is
+Write $`H=H_0+h`$ and $`\sigma_0=e^{-\beta H_0}/\mathrm{Tr}(e^{-\beta H_0})`$. The coefficient of $`\beta^k`$ in the ordered expansion of the numerator $`N=e^{-\beta(H_0+h)}/\mathrm{Tr}(e^{-\beta H_0})`$, with $`\sigma_0`$ evaluated at the current $`\beta`$, is
 
 ```math
 N_k=(-1)^k\!\int_{\substack{t_i\ge0\\\sum_{i=0}^k t_i=1}}
 \sigma_0^{t_0}h\,\sigma_0^{t_1}\cdots h\,\sigma_0^{t_k}\,dt.
 ```
 
-Schatten Hölder gives $`\|\sigma_0^{t_i}\|_{1/t_i}=1`$ and bounds the integrand by $`\|h\|_\infty^k`$ in trace norm. The simplex has volume $`1/k!`$. Setting $`x=\beta\|h\|_\infty`$ gives a remainder after order $`k`$ of at most $`e^x x^{k+1}/(k+1)!`$. The partition ratio $`z=\operatorname{Tr}N`$ lies in $`[e^{-x},e^x]`$ by the eigenvalue perturbation bound. For $`x\le1`$ this yields
+Schatten Hölder gives $`\|\sigma_0^{t_i}\|_{1/t_i}=1`$ and bounds the integrand by $`\|h\|_\infty^k`$ in trace norm. The simplex has volume $`1/k!`$. Setting $`x=\beta\|h\|_\infty`$ gives a remainder after order $`k`$ of at most $`e^x x^{k+1}/(k+1)!`$. The partition ratio $`z=\mathrm{Tr}N`$ lies in $`[e^{-x},e^x]`$ by the eigenvalue perturbation bound. For $`x\le1`$ this yields
 
 ```math
 \|\rho_\beta-\sigma_0\|_1\le 2e^2 x,
 \quad
-\|\rho_\beta-\sigma_0-\beta(N_1-\operatorname{Tr}(N_1)\sigma_0)\|_1
+\|\rho_\beta-\sigma_0-\beta(N_1-\mathrm{Tr}(N_1)\sigma_0)\|_1
 \le 3e^2x^2 .
 ```
 
@@ -47,10 +47,10 @@ For the second bound, the contribution of the unnormalized remainder and its tra
 
 Use $`H_0=I_W\otimes H_{V\setminus W}`$ and retain the reduced Gibbs state on $`W`$. To first order in the normalized expansion, the interactions across the boundary of $`W`$ induce one-site fields on $`W\setminus A`$ only. In each such term the partial trace evaluates the exterior Pauli in the unperturbed exterior Gibbs state. This follows by cyclicity inside that partial trace.
 
-Let $`d_A=\dim\mathcal H_A`$ and center each exterior Pauli by its true mean $`\mu_j=\operatorname{Tr}(\rho_\beta P_j)`$. Define the operator on $`A`$ associated with that centered moment by
+Let $`d_A=\dim\mathcal H_A`$ and center each exterior Pauli by its true mean $`\mu_j=\mathrm{Tr}(\rho_\beta P_j)`$. Define the operator on $`A`$ associated with that centered moment by
 
 ```math
-M_j=\operatorname{Tr}_{W\setminus A}
+M_j=\mathrm{Tr}_{W\setminus A}
   [(I_A\otimes(P_j-\mu_j I))(\rho_\beta)_W].
 ```
 
@@ -69,7 +69,7 @@ A partial trace and the centered tests bound $`\|L((\rho_\beta)_A)\|_1\le u`$ an
 To relate these observable constraints to the whole channel, use the gap
 
 ```math
-\gamma=\min_{\operatorname{Tr}X=0,\,\|X\|_2=1}\sum_j\|[S_j,X]\|_2^2 .
+\gamma=\min_{\mathrm{Tr}X=0,\,\|X\|_2=1}\sum_j\|[S_j,X]\|_2^2 .
 ```
 
 It is positive precisely when the common commutant is scalar. Here $`\|\cdot\|_2`$ is the Hilbert–Schmidt norm. In a traceless gauge for the GKSL jumps $`R_\alpha`$ and the Hermitian coherent generator $`K`$, the Schrödinger-picture identity for Hermitian $`S`$ is
