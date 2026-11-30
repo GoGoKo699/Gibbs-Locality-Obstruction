@@ -1,4 +1,4 @@
-# From Watrous to exact Gibbs locality
+# From Watrous to Gibbs locality
 
 [Repository overview](../README.md) · [Milestones](MILESTONES.md) · [Model](../science/model.md)
 
@@ -13,6 +13,7 @@ The anchor is **John Watrous, *The Theory of Quantum Information*, Cambridge Uni
 | [Chapter 1](https://jhwatrous.github.io/TQI.1.pdf), §§1.1.2–1.1.3: linear operators, decompositions, and norms | Positive operators, tensor products, operator bases, spectral calculus | [Notation](#notation), then [Gibbs states](#gibbs-states-and-commutants) |
 | [Chapter 2](https://jhwatrous.github.io/TQI.2.pdf), §§2.1.2–2.1.3: states and reductions | Density operators and the partial trace | [Local preservation](#local-preservation) |
 | [Chapter 2](https://jhwatrous.github.io/TQI.2.pdf), §§2.2.1–2.2.2: channels and their representations | Complete positivity, trace preservation, Kraus form; Corollary 2.27 | [Local preservation](#local-preservation), then [physical generators](#physical-generators) |
+| [Chapter 3](https://jhwatrous.github.io/TQI.3.pdf), §§3.1 and 3.3 | Trace norm for states and completely bounded trace norm for maps | [Measuring the disturbance](#measuring-the-disturbance) |
 | [Chapter 4](https://jhwatrous.github.io/TQI.4.pdf), §4.1.1, Definition 4.4 and Example 4.5 | Pinching by projectors of arbitrary rank | [Preserving pinchings](#fixed-points-and-the-missing-implication) |
 | [Chapter 4](https://jhwatrous.github.io/TQI.4.pdf), §4.2.2, “Fixed-points, spectra, and norms of unital channels” | Theorem 4.25: fixed operators of a unital channel commute with its Kraus operators | [Fixed points and the missing implication](#fixed-points-and-the-missing-implication) |
 
@@ -285,6 +286,12 @@ e^{t(\mathcal T_\beta-\mathrm{id})}
 
 relaxes to it. This uses access to the target state; it is not an efficient preparation algorithm. The [local-update page](../science/local-updates.md) supplies the Kraus and GKSL checks and explains the support bound.
 
+## Measuring the disturbance
+
+The trace norm measures the change to the full Gibbs state. The diamond norm compares the local update with the identity over inputs that can be entangled with a reference. Comparing the two norms keeps a channel with a large action on some input distinct from a channel that is close to identity. For example, randomizing whether to apply a fixed channel multiplies both norms by the probability of applying it, leaving the ratio constant.
+
+On the [matched five-spin path](../science/high-temperature.md#a-matched-five-spin-example), choosing the middle support exposes two Pauli directions on each updated site, so only scalars commute with all cut operators. Moving the support to the end leaves one updated site untouched by the cut. Its Pauli operator can then seed a temperature-tuned jump. Follow the three steps of the [proof](../science/high-temperature.md) in order. First bound the local Gibbs perturbation while holding the remote state fixed, then connect the cut commutator gap to the channel norm, then check the cancellation of the first two orders for the end support.
+
 ## Scope checks
 
 The proof is complete only when its assumptions and exceptions remain visible.
@@ -295,6 +302,6 @@ The proof is complete only when its assumptions and exceptions remain visible.
 | Take $`\beta\to\infty`$. | The limiting state can lose rank. The faithful-state argument cannot be transferred to the limit without a separate proof. |
 | Impose a special symmetry or commuting interaction family. | The full coefficient-space genericity theorem may not apply. The [examples](../science/examples.md) include explicit proper-support preservers. |
 | Preserve only a marginal, or only the sum of generator terms. | The premise of individual global preservation has been weakened; the obstruction does not follow. |
-| Allow small errors or spatially decaying nonzero tails. | Exact rigidity gives no uniform disturbance floor or lower bound on tail magnitude. Such updates can remain useful. |
+| Allow small errors for one supported operation. | The high-temperature theorem relates the achievable disturbance to the cut commutant and the operation's diamond displacement. |
 
-The final result is therefore an exact support theorem for individually equilibrium-preserving physical operations. The [milestones](MILESTONES.md) organize the derivations, examples, and checks into a progression; the [science pages](../science/model.md) remain the authoritative statements and proofs.
+The exact support theorem and the high-temperature comparison answer complementary questions about a single physical operation. The [milestones](MILESTONES.md) organize the derivations, examples, and checks into a progression; the [science pages](../science/model.md) remain the authoritative statements and proofs.

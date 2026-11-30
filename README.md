@@ -14,6 +14,8 @@ For generic two-body qubit Hamiltonians on any fixed finite connected graph, the
 
 Here “generic” means an open dense set of full measure in the real coefficient space of all allowed one-site and edge two-site interactions. The exceptional Hamiltonians form a proper algebraic set. The same generic Hamiltonian satisfies the conclusion for all finite nonzero inverse temperatures.
 
+At high temperature, the interaction coefficients crossing the update boundary determine how much disturbance is unavoidable. When their common commutant is scalar, every update disturbs the full Gibbs state by at least order $`\beta`$ times its diamond distance from identity. When the commutant is nonscalar, a temperature-tuned update can achieve cubic disturbance at fixed nonzero displacement. Two supports of the same size on one weighted path exhibit both behaviors despite the exact rigidity theorem applying on both.
+
 ## Principal results
 
 | Result | Meaning |
@@ -21,6 +23,7 @@ Here “generic” means an open dense set of full measure in the real coefficie
 | Exact Gibbs/channel criterion | A nonidentity preserving local channel exists exactly when a non-scalar conserved observable exists on that subsystem. The state-level channel theorem is due to Lie and Ng. |
 | Constructive connected-graph theorem | Weighted $`XX+ZZ`$ interactions with nonzero weights and distinct squared incident weights have no non-scalar conserved observable on any proper subset. A polynomial argument gives genericity. |
 | Tight support requirement | Every nonzero physical update in an exact frustration-free Gibbs sampler must have full support. A global reset attains that support as an existence construction. |
+| High-temperature disturbance | A scalar boundary commutant forces linear disturbance per unit diamond displacement. A nonscalar commutant allows cubic disturbance for a tuned local operation. The constants depend on the local geometry and interaction scales. |
 | Explicit Ising family | Every open transverse-field Ising chain with nonzero fields and couplings is rigid on proper intervals. The homogeneous four-spin chain is rigid on every proper subset. |
 
 The state-level characterization is [established prior work](references/related-work.md). The [graph construction and genericity proof](science/hamiltonian-rigidity.md) supply the local-Hamiltonian result.
@@ -35,6 +38,7 @@ Start with the [question, model, and exact statements](science/model.md), then f
 | Why a preserving channel implies a conserved local observable | [Channel criterion](science/channel-criterion.md) |
 | Boundary separation, Vandermonde inversion, and genericity | [Hamiltonian rigidity](science/hamiltonian-rigidity.md) |
 | Exact support bound, global reset, cancellation, and approximate updates | [Local updates](science/local-updates.md) |
+| Uniform high-temperature disturbance and the matched weighted path | [High-temperature bounds](science/high-temperature.md) |
 | Ising proofs, classical heatbath updates, and symmetry exceptions | [Examples](science/examples.md) |
 | Established ingredients and comparisons with thermalization results | [Related work](references/related-work.md) and [bibliography](references/references.bib) |
 | Exact finite checks and their interpretation | [Verification](verification/README.md) |
@@ -43,7 +47,7 @@ The [LLM reading guide](llms.txt) maps scientific questions to the authoritative
 
 ## Learn the argument
 
-The educational route uses **John Watrous, *The Theory of Quantum Information* (2018)** as its single textbook anchor. The [Watrous bridge](learning/WATROUS_BRIDGE.md) points to the relevant sections, translates the notation, and works through examples connecting channel theory to exact Gibbs preservation. It identifies the additional research ingredients and the graph argument supplied by this project.
+The educational route uses **John Watrous, *The Theory of Quantum Information* (2018)** as its single textbook anchor. The [Watrous bridge](learning/WATROUS_BRIDGE.md) points to the relevant sections, translates the notation, and works through examples connecting channel theory to exact Gibbs preservation and high-temperature disturbance. It identifies the additional research ingredients and the graph argument supplied by this project.
 
 The [thirty-milestone map](learning/MILESTONES.md) organizes the route into 12 background and preliminaries milestones, followed by 18 narrative and innovation milestones. Each milestone states a central question, an understanding target, its dependencies, a conceptual connection, and source pointers. Begin with the bridge's [reading route](learning/WATROUS_BRIDGE.md#source-and-reading-route), then follow the map alongside the canonical science pages.
 
@@ -54,9 +58,10 @@ From the repository root:
 ~~~bash
 python -m pip install -r verification/requirements.txt
 python verification/verify.py
+python verification/verify_high_temperature.py
 ~~~
 
-The suite uses exact rational Pauli commutator matrices and checks weighted path, star, and cycle examples, the four-spin Ising chain, and explicit exceptions. A separate dense-matrix calculation checks phases and tensor ordering. No floating-point rank threshold or thermal matrix exponential is used.
+The suite uses exact rational Pauli commutator matrices and checks weighted path, star, and cycle examples, the four-spin Ising chain, and explicit exceptions. A separate dense-matrix calculation checks phases and tensor ordering. The high-temperature verifier checks the cut gaps and the cubic Taylor witness on the matched five-spin path. No floating-point rank threshold or thermal matrix exponential is used.
 
 These calculations validate finite examples and the implementation. The arbitrary-graph theorem and its genericity follow from the written proof.
 
@@ -64,7 +69,7 @@ These calculations validate finite examples and the implementation. The arbitrar
 
 Every update in the obstruction must be physical in its own right and preserve the global Gibbs state exactly. For continuous time, each summand must itself be a Lindblad generator. Global stationarity alone does not imply these conditions.
 
-The result allows approximate updates, generators with decaying but nonzero tails, and local circuit steps that do not individually preserve the target. It gives no uniform lower bound on disturbance or tail strength. The global reset establishes attainability of the spatial support bound and assumes the resources needed to prepare the target state; it is not an efficient Gibbs-preparation algorithm.
+The high-temperature bounds concern one local channel acting on the whole Gibbs state. In the linear case the lower bound is uniform in total system size at fixed bounded local scales and conditioned boundary gap. The cubic result concerns an achievable disturbance for a tuned update. The global reset establishes the spatial support bound and assumes the resources needed to prepare the target state.
 
 The [four-spin Ising proof](science/examples.md#four-spin-ising-chain) also gives a precise mathematical comparison with an earlier numerical stabilization claim. The [related-work account](references/related-work.md) states the incompatibility and the limits of what can be inferred about that computation.
 

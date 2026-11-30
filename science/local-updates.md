@@ -114,7 +114,7 @@ For finite $`\beta`$, trace-norm contraction on Hermitian operators and the tria
 
 For any fixed finite Hamiltonian, the right-hand side tends to zero as $`\beta\to0`$, even though the left-hand side is strictly positive at every nonzero $`\beta`$ when the rigidity theorem applies. Analyticity of the finite-dimensional Gibbs state makes this bound $`O(|\beta|)`$ for a fixed $`H`$; no size-uniform constant is asserted.
 
-This explains the compatibility between an exact obstruction and accurate truncated or approximate updates. The proof gives neither a useful lower bound on tail strength nor an approximation-error versus range law.
+This explains the compatibility between exact rigidity and small error. For a fixed support with bounded interactions, the [high-temperature theorem](high-temperature.md) improves the estimate by keeping the remote Gibbs state intact. It quantifies the effect of one supported channel through the boundary commutant and its diamond distance from identity.
 
 ## Physical interpretation
 
