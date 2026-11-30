@@ -341,17 +341,17 @@ The map covers the project’s central understanding targets. Detailed algebra, 
 
 **Sources.** [Cancellation example](../science/local-updates.md#why-stationarity-of-the-sum-is-insufficient); [tails, bath coupling, and circuit locality](../science/local-updates.md#strict-support-decaying-tails-and-circuit-locality); [related-work comparisons](../references/related-work.md).
 
-### M28 — Exact impossibility and small approximate disturbance
+### M28 — Reading the disturbance scale from the boundary
 
-**Central question.** How can a fixed nonidentity local operation become almost Gibbs-preserving while exact preservation remains forbidden?
+**Central question.** Why do two supports with exact rigidity have different disturbance scales near infinite temperature?
 
-**Understanding target.** Follow the high-temperature trace-norm bound for a unital local channel and explain why its disturbance tends to zero for fixed finite Hamiltonian as inverse temperature tends to zero. Keep exact nonzero disturbance distinct from a uniform detectable lower bound.
+**Understanding target.** Identify the cut coefficients on the matched five-spin path. Explain how a scalar commutant yields a linear lower bound per unit diamond displacement and how a tuned jump cancels two orders when the commutant is nonscalar.
 
-**Dependencies and story role.** Depends on M03, M09, M22, and M27. It gives the quantitative limiting example needed to interpret the exact theorem responsibly.
+**Dependencies and story role.** Depends on M03, M07, M09–M10, M16, M22, and M27. It links the exact result to the quantitative high-temperature behavior of an update.
 
-**Conceptual connection.** Exact support necessity is compatible with small quasilocal tails and useful approximate truncations; the project proves no error-versus-range law.
+**Conceptual connection.** Exact rigidity follows from the full Hamiltonian. The first temperature order is determined by information across the cut, and the local expansion gives constants independent of the remote volume.
 
-**Sources.** [High-temperature approximation bound](../science/local-updates.md#exact-rigidity-can-coexist-with-very-accurate-local-updates); [bridge scope checks](WATROUS_BRIDGE.md#scope-checks); [meaning of exact rigidity](../science/channel-criterion.md#1-local-preservation-and-local-rigidity).
+**Sources.** [High-temperature theorem and matched path](../science/high-temperature.md) · [Measuring the disturbance](WATROUS_BRIDGE.md#measuring-the-disturbance) · [Exact verification](../verification/README.md#high-temperature-witness).
 
 ### M29 — Attribution, exact evidence, and the earlier Ising claim
 
@@ -369,11 +369,11 @@ The map covers the project’s central understanding targets. Detailed algebra, 
 
 **Central question.** What does Gibbs Locality Obstruction establish, and how does each part of the argument support that conclusion?
 
-**Understanding target.** Give a connected account from exact global preservation and the known channel criterion through the weighted boundary mechanism, graph propagation, and polynomial genericity to the tight full-support requirement. Include the explicit examples, relevant exceptions, preparation-resource qualification, and approximation boundary.
+**Understanding target.** Give a connected account from exact global preservation and the known channel criterion through the weighted boundary mechanism, graph propagation, and polynomial genericity to the tight full-support requirement. Include the explicit examples, relevant exceptions, preparation-resource qualification, and the high-temperature comparison of two supports.
 
 **Dependencies and story role.** Integrates M22 and M24–M29, drawing on the whole map. It completes the narrative phase with the contribution, mechanism, evidence, and scope together.
 
 **Conceptual connection.** Generic two-body interactions can make every proper subsystem sensitive to any nonidentity physical update, even at finite high temperature. The resulting obstruction concerns exact individually preserving operations and leaves the stated broader thermalization mechanisms available.
 
-**Sources.** [Repository overview](../README.md); [model and principal theorem](../science/model.md); [Hamiltonian proof](../science/hamiltonian-rigidity.md); [dynamical interpretation](../science/local-updates.md); [source comparison](../references/related-work.md); [Watrous bridge](WATROUS_BRIDGE.md).
+**Sources.** [Repository overview](../README.md); [model and principal theorem](../science/model.md); [Hamiltonian proof](../science/hamiltonian-rigidity.md); [dynamical interpretation](../science/local-updates.md); [high-temperature bounds](../science/high-temperature.md); [source comparison](../references/related-work.md); [Watrous bridge](WATROUS_BRIDGE.md).
 

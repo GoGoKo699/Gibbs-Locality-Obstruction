@@ -1,6 +1,6 @@
 # Exact verification
 
-This suite checks the finite-dimensional algebra underlying local Gibbs rigidity. It uses exact rational arithmetic throughout the commutator and rank calculations. It does not evaluate a thermal matrix exponential or use a numerical rank threshold.
+These checks cover the finite-dimensional algebra underlying local Gibbs rigidity and the Taylor coefficients of a compensated channel at high temperature. It uses exact rational arithmetic throughout the commutator and rank calculations. It does not evaluate a thermal matrix exponential or use a numerical rank threshold.
 
 ## Run
 
@@ -9,6 +9,7 @@ Python 3.10 or newer is required. From the repository root:
 ```sh
 python -m pip install -r verification/requirements.txt
 python verification/verify.py
+python verification/verify_high_temperature.py
 ```
 
 The script writes `verification/results.json` and exits unsuccessfully if an expected rank, conserved observable, or channel property fails. It accepts an optional `--output PATH`. The output records the Python and SymPy versions; no random seed is needed.
@@ -30,6 +31,10 @@ The matrix has $`4^n`$ rows and $`4^{|A|}-1`$ columns. Its coefficients are rati
 The added one is the identity, which is excluded from the input basis. Site labels start at zero, with site 0 the leftmost tensor factor. The result file lists every Hamiltonian as a Pauli coefficient dictionary.
 
 An independent check reconstructs all 15 commutator columns on the disconnected support $`A=\{0,2\}`$ of a three-qubit weighted path. It compares the Pauli implementation against direct dense Kronecker products. This checks phases, normalization, and tensor ordering using a separate matrix representation.
+
+## High-temperature witness
+
+The [high-temperature verifier](verify_high_temperature.py) uses exact dense SymPy matrices with the existing dependency. It checks the weighted five-spin path with bond weights 6/5, 7/5, 8/5, and 9/5. The two equal-size supports have squared commutator gaps 144/25 on sites 1–2 and zero on sites 0–1. For the compensated jump on the end support, the constant, linear, and quadratic coefficients vanish exactly. The observable $`Z_0 Z_1`$ detects a cubic coefficient of $`-232/125`$ for the generator's action on the normalized Gibbs state. The [analytical theorem](../science/high-temperature.md#a-matched-five-spin-example) derives the corresponding fixed-time channel coefficient and the volume-uniform bounds.
 
 ## Expected results
 
@@ -77,7 +82,7 @@ The passage from scalar local commutants to channel rigidity uses the known char
 \qquad(0\lt |\beta|\lt \infty).
 ```
 
-The channel characterization is due to Lie and Ng, *Physical Review A* **108**, 012417 (2023), Theorem 3: [arXiv:2303.02376](https://arxiv.org/abs/2303.02376). The suite does not independently prove that characterization. Its Lindbladian consequence concerns individually valid GKSL terms that each annihilate the Gibbs state. It gives no quantitative disturbance bound, approximate-sampling lower bound, or claim about cancellations between local terms.
+The channel characterization is due to Lie and Ng, *Physical Review A* **108**, 012417 (2023), Theorem 3: [arXiv:2303.02376](https://arxiv.org/abs/2303.02376). The suite does not independently prove that characterization. Its exact Lindbladian consequence concerns individually valid GKSL terms that each annihilate the Gibbs state. The high-temperature check verifies the finite example and supports the separate analytical estimates for one update.
 
 ## Cost and limits
 

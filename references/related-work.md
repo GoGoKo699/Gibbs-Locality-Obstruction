@@ -60,6 +60,12 @@ These generators are compatible with the obstruction because their exact terms h
 
 For comparison, [Kastoryano and Brandão](https://arxiv.org/abs/1409.3435) develop local Gibbs samplers and their mixing properties for commuting interaction Hamiltonians. Such structured families are not covered merely by invoking genericity in the larger noncommuting coefficient space.
 
+## High-temperature disturbance of one update
+
+The [high-temperature theorem](../science/high-temperature.md) complements the exact channel result of Lie and Ng. Exact sensitivity guarantees positive disturbance at each fixed finite temperature for a nonidentity update on a rigid support. The new bound compares the disturbance to the diamond displacement uniformly over local CPTP channels, including temperature-dependent ones. Its linear coefficient depends on the cut commutator gap. A local single-jump construction gives cubic disturbance when the cut has a nontrivial commutant.
+
+[Hahn, Sweke, Deshpande, and Shtanko (2026), Theorem 1 and Eq. (22)](https://doi.org/10.1103/m5zb-z4nn), bound the error of the fixed point of a specified truncated Gibbs sampler through locality and mixing. Their object is the stationary state of a full dissipative process. The result here concerns the immediate perturbation of a fixed target equilibrium state under one update. Both can apply because a sampler may combine several operations while each changes the state individually.
+
 ## The four-spin Ising statement in Johnson–Ticozzi–Viola
 
 The [published article](https://www.rintonpress.com/xxqic16/qic-16-78/0657-0699.pdf), §5.4.2, p. 688, considers
@@ -104,4 +110,4 @@ It does not require the entire operator $`\mathcal L_2(\rho_\beta)`$ to vanish. 
 
 Among the primary works compared above, the exact state-level criterion is already explicit, while the graph-local Hamiltonian construction, its simultaneous algebraic genericity, and the resulting all-temperature proper-support obstruction are additional results developed here. This comparison supports that precise contribution; it is not a claim of an exhaustive priority search across every equivalent formulation.
 
-“Generic” refers to the full finite-dimensional coefficient space specified in the [theorem](../science/hamiltonian-rigidity.md#1-hamiltonian-family-and-quantifiers). A symmetry-restricted or translation-invariant subfamily needs a separate argument. The result concerns exact individual preservation at finite $`\beta\ne0`$. It does not exclude approximate local updates, local terms whose disturbances cancel in the total generator, quasi-local dynamics, or protocols whose intermediate steps move away from equilibrium. It also does not assert a uniform estimate in system size or an obstruction to thermalization in general.
+“Generic” refers to the full finite-dimensional coefficient space specified in the [theorem](../science/hamiltonian-rigidity.md#1-hamiltonian-family-and-quantifiers). A symmetry-restricted or translation-invariant subfamily needs a separate argument. The result concerns exact individual preservation at finite $`\beta\ne0`$. It does not exclude approximate local updates, local terms whose disturbances cancel in the total generator, quasi-local dynamics, or protocols whose intermediate steps move away from equilibrium. The separate high-temperature estimate is uniform in system size for bounded, conditioned local data. Its hypotheses and conclusion concern a single update.

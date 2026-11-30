@@ -40,15 +40,11 @@ H_A=g(X_1+X_3+X_4)+JZ_3Z_4.
 The coefficient of the exterior $`Z_2`$ gives commutation with
 $`S_z=Z_1+Z_3`$, while the exterior identity gives commutation with $`H_A`$. Let $`S_x=X_1+X_3`$ and $`S_y=Y_1+Y_3`$. For $`Jg\neq0`$, successive commutators isolate the following operators, up to nonzero scalar multiples:
 
-```math
-\begin{aligned}
-[S_z,H_A]&\propto S_y,\\
-[S_z,S_y]&\propto S_x,\\
-[S_x,H_A]&\propto Y_3Z_4,\\
-[S_z,Y_3Z_4]&\propto X_3Z_4,\\
-[X_3Z_4,Y_3Z_4]&\propto Z_3.
-\end{aligned}
-```
+- $`[S_z,H_A]\propto S_y`$
+- $`[S_z,S_y]\propto S_x`$
+- $`[S_x,H_A]\propto Y_3Z_4`$
+- $`[S_z,Y_3Z_4]\propto X_3Z_4`$
+- $`[X_3Z_4,Y_3Z_4]\propto Z_3`$
 
 Any $`Q_A`$ commuting with the initial pair commutes with this entire list. Combining $`Z_3`$ with $`S_x,S_y`$ gives $`X_3,Y_3`$; subtracting these from $`S_x,S_y`$ gives $`X_1,Y_1`$, and hence $`Z_1`$. Therefore
 

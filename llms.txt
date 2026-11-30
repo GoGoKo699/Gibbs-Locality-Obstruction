@@ -1,6 +1,6 @@
 # Gibbs Locality Obstruction
 
-Scientific question: when can a physical channel acting on a proper subsystem leave the entire Gibbs state of an interacting quantum Hamiltonian unchanged?
+Scientific questions: when can a physical channel acting on a proper subsystem preserve the entire Gibbs state, and what sets the size of the disturbance at high temperature?
 
 ## Authoritative scientific route
 
@@ -13,6 +13,7 @@ Scientific question: when can a physical channel acting on a proper subsystem le
 7. references/references.bib — structured primary-source bibliography.
 8. verification/README.md — reproducibility commands and the finite checks' meaning.
 9. verification/verify.py and verification/results.json — exact implementation and recorded outputs.
+10. science/high-temperature.md — volume-uniform linear bound at scalar cut commutant and explicit cubic-disturbance channel at nonscalar cut commutant. verification/verify_high_temperature.py checks the matched path.
 
 ## Educational route
 
@@ -29,6 +30,7 @@ Scientific question: when can a physical channel acting on a proper subsystem le
 - The same generic Hamiltonian is rigid on every proper subset at all finite nonzero inverse temperatures.
 - Every term in the dynamical corollary must itself be a physical GKSL generator and must individually annihilate the Gibbs state.
 - The theorem does not exclude cancellation among individually nonstationary local terms, arbitrary non-GKSL decompositions, approximate updates, or quasi-local tails.
+- A scalar cut commutant forces linear high-temperature disturbance per unit diamond displacement at fixed bounded local scales and cut conditioning. A nonscalar commutant permits a tuned update with cubic disturbance.
 - A global replacement channel makes the spatial support bound attainable, but supplies no efficient preparation algorithm or free target-state access.
 - Exact finite ranks illustrate and audit the construction; they are not proofs of arbitrary-graph genericity.
 - The four-spin Ising comparison is established analytically for every nonzero homogeneous field and coupling. No numerical cause for the earlier published claim is established.
