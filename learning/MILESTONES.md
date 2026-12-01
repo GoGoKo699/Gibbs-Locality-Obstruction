@@ -345,13 +345,13 @@ The map covers the project’s central understanding targets. Detailed algebra, 
 
 **Central question.** Why do two supports with exact rigidity have different disturbance scales near infinite temperature?
 
-**Understanding target.** Identify the cut coefficients on the matched five-spin path. Explain how a scalar commutant yields a linear lower bound per unit diamond displacement and how a tuned jump cancels two orders when the commutant is nonscalar.
+**Understanding target.** Identify the cut coefficients on the matched five-spin path. Explain how a scalar commutant yields a linear lower bound per unit diamond displacement and how a tuned jump cancels two orders when the commutant is nonscalar. Use the cubic exterior moments to identify the missing commutator directions and explain why they rule out better endpoint scaling.
 
 **Dependencies and story role.** Depends on M03, M07, M09–M10, M16, M22, and M27. It links the exact result to the quantitative high-temperature behavior of an update.
 
-**Conceptual connection.** Exact rigidity follows from the full Hamiltonian. The first temperature order is determined by information across the cut, and the local expansion gives constants independent of the remote volume.
+**Conceptual connection.** Exact rigidity follows from the full Hamiltonian. The first-order moments see only the boundary spin of the endpoint pair. Cubic moments reach the other spin and supply the directions needed for the converse on this path.
 
-**Sources.** [High-temperature theorem and matched path](../science/high-temperature.md) · [Measuring the disturbance](WATROUS_BRIDGE.md#measuring-the-disturbance) · [Exact verification](../verification/README.md#high-temperature-witness).
+**Sources.** [High-temperature theorem and matched path](../science/high-temperature.md) · [Endpoint converse](../science/endpoint-converse.md) · [Measuring the disturbance](WATROUS_BRIDGE.md#measuring-the-disturbance) · [Exact verification](../verification/README.md#high-temperature-witness).
 
 ### M29 — Attribution, exact evidence, and the earlier Ising claim
 

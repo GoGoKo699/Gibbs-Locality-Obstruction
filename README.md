@@ -14,7 +14,7 @@ For generic two-body qubit Hamiltonians on any fixed finite connected graph, the
 
 Here “generic” means an open dense set of full measure in the real coefficient space of all allowed one-site and edge two-site interactions. The exceptional Hamiltonians form a proper algebraic set. The same generic Hamiltonian satisfies the conclusion for all finite nonzero inverse temperatures.
 
-At high temperature, the interaction coefficients crossing the update boundary determine how much disturbance is unavoidable. When their common commutant is scalar, every update disturbs the full Gibbs state by at least order $`\beta`$ times its diamond distance from identity. When the commutant is nonscalar, a temperature-tuned update can achieve cubic disturbance at fixed nonzero displacement. Two supports of the same size on one weighted path exhibit both behaviors despite the exact rigidity theorem applying on both.
+At high temperature, the interaction coefficients crossing the update boundary determine how much disturbance is unavoidable. When their common commutant is scalar, every update disturbs the full Gibbs state by at least order $`\beta`$ times its diamond distance from identity. When the commutant is nonscalar, a temperature-tuned update can achieve cubic disturbance at fixed nonzero displacement. On one weighted five-spin path, the best normalized disturbance is linear for an interior pair and cubic for the endpoint pair. Correlations with the next two spins make the cubic order unavoidable for every local channel.
 
 ## Principal results
 
@@ -24,6 +24,7 @@ At high temperature, the interaction coefficients crossing the update boundary d
 | Constructive connected-graph theorem | Weighted $`XX+ZZ`$ interactions with nonzero weights and distinct squared incident weights have no non-scalar conserved observable on any proper subset. A polynomial argument gives genericity. |
 | Tight support requirement | Every nonzero physical update in an exact frustration-free Gibbs sampler must have full support. A global reset attains that support as an existence construction. |
 | High-temperature disturbance | A scalar boundary commutant forces linear disturbance per unit diamond displacement. A nonscalar commutant allows cubic disturbance for a tuned local operation. The constants depend on the local geometry and interaction scales. |
+| Sharp endpoint disturbance | A cubic lower bound matches the compensated channel on the weighted five-spin path. It also bounds the correction required to make an endpoint-local generator exactly stationary. |
 | Explicit Ising family | Every open transverse-field Ising chain with nonzero fields and couplings is rigid on proper intervals. The homogeneous four-spin chain is rigid on every proper subset. |
 
 The state-level characterization is [established prior work](references/related-work.md). The [graph construction and genericity proof](science/hamiltonian-rigidity.md) supply the local-Hamiltonian result.
@@ -40,6 +41,7 @@ Start with the [question, model, and exact statements](science/model.md), then f
 | Exact support bound, global reset, cancellation, and approximate updates | [Local updates](science/local-updates.md) |
 | Uniform high-temperature disturbance and the matched weighted path | [High-temperature bounds](science/high-temperature.md) |
 | Ising proofs, classical heatbath updates, and symmetry exceptions | [Examples](science/examples.md) |
+| Why cubic disturbance is optimal on the endpoint pair | [Conditional-moment converse](science/endpoint-converse.md) |
 | Established ingredients and comparisons with thermalization results | [Related work](references/related-work.md) and [bibliography](references/references.bib) |
 | Exact finite checks and their interpretation | [Verification](verification/README.md) |
 
@@ -61,7 +63,7 @@ python verification/verify.py
 python verification/verify_high_temperature.py
 ~~~
 
-The suite uses exact rational Pauli commutator matrices and checks weighted path, star, and cycle examples, the four-spin Ising chain, and explicit exceptions. A separate dense-matrix calculation checks phases and tensor ordering. The high-temperature verifier checks the cut gaps and the cubic Taylor witness on the matched five-spin path. No floating-point rank threshold or thermal matrix exponential is used.
+The suite uses exact rational Pauli commutator matrices and checks weighted path, star, and cycle examples, the four-spin Ising chain, and explicit exceptions. A separate dense-matrix calculation checks phases and tensor ordering. The high-temperature verifier checks the cut gaps, the compensated jump, and the cubic conditional moments that give the endpoint converse. No floating-point rank threshold or thermal matrix exponential is used.
 
 These calculations validate finite examples and the implementation. The arbitrary-graph theorem and its genericity follow from the written proof.
 
@@ -69,7 +71,7 @@ These calculations validate finite examples and the implementation. The arbitrar
 
 Every update in the obstruction must be physical in its own right and preserve the global Gibbs state exactly. For continuous time, each summand must itself be a Lindblad generator. Global stationarity alone does not imply these conditions.
 
-The high-temperature bounds concern one local channel acting on the whole Gibbs state. In the linear case the lower bound is uniform in total system size at fixed bounded local scales and conditioned boundary gap. The cubic result concerns an achievable disturbance for a tuned update. The global reset establishes the spatial support bound and assumes the resources needed to prepare the target state.
+The high-temperature bounds concern one local channel acting on the whole Gibbs state. In the linear case the lower bound is uniform in total system size at fixed bounded local scales and conditioned boundary gap. The general nonscalar-cut result gives a cubic upper bound. Its matching converse here concerns the specified five-spin endpoint. The global reset establishes the spatial support bound and assumes the resources needed to prepare the target state.
 
 The [four-spin Ising proof](science/examples.md#four-spin-ising-chain) also gives a precise mathematical comparison with an earlier numerical stabilization claim. The [related-work account](references/related-work.md) states the incompatibility and the limits of what can be inferred about that computation.
 
