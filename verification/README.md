@@ -1,6 +1,6 @@
 # Exact verification
 
-These checks cover the finite-dimensional algebra underlying local Gibbs rigidity and the Taylor coefficients of a compensated channel at high temperature. It uses exact rational arithmetic throughout the commutator and rank calculations. It does not evaluate a thermal matrix exponential or use a numerical rank threshold.
+These checks use exact rational arithmetic for commutator ranks, the Taylor coefficients of a compensated channel, and the conditional moments that determine its optimal disturbance order.
 
 ## Run
 
@@ -34,7 +34,7 @@ An independent check reconstructs all 15 commutator columns on the disconnected 
 
 ## High-temperature witness
 
-The [high-temperature verifier](verify_high_temperature.py) uses exact dense SymPy matrices with the existing dependency. It checks the weighted five-spin path with bond weights 6/5, 7/5, 8/5, and 9/5. The two equal-size supports have squared commutator gaps 144/25 on sites 1–2 and zero on sites 0–1. For the compensated jump on the end support, the constant, linear, and quadratic coefficients vanish exactly. The observable $`Z_0 Z_1`$ detects a cubic coefficient of $`-232/125`$ for the generator's action on the normalized Gibbs state. The [analytical theorem](../science/high-temperature.md#a-matched-five-spin-example) derives the corresponding fixed-time channel coefficient and the volume-uniform bounds.
+The [high-temperature verifier](verify_high_temperature.py) uses exact dense SymPy matrices with the existing dependency. It checks the weighted five-spin path with bond weights 6/5, 7/5, 8/5, and 9/5. The two equal-size supports have squared commutator gaps 144/25 on sites 1–2 and zero on sites 0–1. For the compensated jump on the end support, the constant, linear, and quadratic coefficients vanish exactly. The observable $`Z_0 Z_1`$ detects a cubic coefficient of $`-232/125`$ for the generator's action on the normalized Gibbs state. The [analytical theorem](../science/high-temperature.md#a-matched-five-spin-example) derives the corresponding fixed-time channel coefficient and the volume-uniform bounds. The same script checks that the two exterior moments on sites 2 and 3 vanish through second order, that each has leading coefficient 112/125 in the corresponding local Pauli direction, and that the limiting four-operator squared commutator gap is 4. The [endpoint converse](../science/endpoint-converse.md) uses these identities to bound every channel on the endpoint pair.
 
 ## Expected results
 

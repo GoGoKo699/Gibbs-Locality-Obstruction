@@ -87,6 +87,7 @@ The theorem is proved without sampling random Hamiltonians. An explicit bounded-
 | Generic graph theorem | Full one-site and edge two-site coefficient family; every proper support; the same generic Hamiltonian at all finite nonzero inverse temperatures. | [Hamiltonian rigidity](hamiltonian-rigidity.md) |
 | Exact support requirement | Every nonzero, individually Gibbs-preserving local Lindblad term has full support. A global reset shows that the support requirement is attainable as an existence statement. | [Local updates](local-updates.md) |
 | High-temperature disturbance | At bounded local scales a scalar cut commutant forces linear disturbance per unit diamond displacement. A nonscalar cut commutant permits a tuned update with cubic disturbance. | [High-temperature bounds](high-temperature.md) |
+| Sharp cubic example | Two local conditional observables first appearing at cubic order make the endpoint disturbance order sharp on the weighted five-spin chain. | [Endpoint converse](endpoint-converse.md) |
 | Open Ising chain | All nonzero fields and couplings imply rigidity on every proper contiguous interval. | [Examples](examples.md#open-ising-chain) |
 | Four-spin Ising chain | For homogeneous nonzero field and coupling, rigidity holds on every proper subset, including disconnected triples. | [Four-spin proof](examples.md#four-spin-ising-chain) |
 | Exceptional families | Classical commuting models, disconnected graphs, and certain spatial symmetries admit nontrivial proper-support preservers. | [Examples and exceptions](examples.md) |
@@ -95,7 +96,7 @@ The theorem is proved without sampling random Hamiltonians. An explicit bounded-
 
 For the stated class of exact physical updates, finite spatial support is not merely an implementation inconvenience: the nontrivial update itself does not exist. Even allowing an update to touch all but one site does not remove the generic obstruction.
 
-The claim does not quantify how large the omitted tail of an approximate update must be. It also leaves room for local operations whose effects cancel, gates in a circuit that individually change the target state, and globally supported generators with rapidly decaying tails. These distinctions are developed with explicit examples in [Local updates](local-updates.md).
+The exact graph theorem determines the support required. The endpoint converse gives a correction-norm lower bound for this particular chain and endpoint generator. It also leaves room for local operations whose effects cancel, gates in a circuit that individually change the target state, and globally supported generators with rapidly decaying tails. These distinctions are developed with explicit examples in [Local updates](local-updates.md).
 
 The [high-temperature theorem](high-temperature.md) gives size-uniform quantitative bounds for one update at bounded local scales. Its hypotheses involve the conditioning of the interaction coefficients at the update boundary.
 

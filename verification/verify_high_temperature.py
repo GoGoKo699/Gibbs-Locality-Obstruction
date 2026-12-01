@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the boundary gaps and first nonzero Taylor term on one weighted path."""
+"""Verify the cut gaps, compensated jump, and conditional Gibbs moments."""
 
 from itertools import product
 
@@ -24,6 +24,52 @@ def boundary_gap(cut_coefficients):
         gram += columns.adjoint() * columns / 4
     require(gram.is_diagonal(), "Expected the Pauli basis to diagonalize the gap matrix")
     return min(gram.diagonal())
+
+
+def exterior_coefficient(operator, exterior):
+    """Project onto one exterior Pauli word and keep the operator on sites 0–1."""
+    exterior_dimension = exterior.rows
+    return sp.Matrix(
+        4,
+        4,
+        lambda row, col: sp.trace(
+            exterior * operator[
+                row * exterior_dimension : (row + 1) * exterior_dimension,
+                col * exterior_dimension : (col + 1) * exterior_dimension,
+            ]
+        ) / exterior_dimension,
+    )
+
+
+def verify_conditional_moments(h, h_squared, weights):
+    """Check the leading terms before whitening and the limiting squared gap."""
+    first_order = [("XII", "IX"), ("ZII", "IZ")]
+    third_order = [("YZI", "ZY"), ("YXI", "XY")]
+    zero = sp.zeros(4)
+
+    for word, local_word in first_order:
+        exterior = dense_pauli(word)
+        require(exterior_coefficient(sp.eye(32), exterior) == zero,
+                f"Unexpected constant term for {word}")
+        require(exterior_coefficient(h, exterior) == weights[1] * dense_pauli(local_word),
+                f"Wrong first-order moment for {word}")
+
+    h_cubed = h * h_squared
+    cubic_coefficient = weights[0] * weights[1] * weights[2] / 3
+    for word, local_word in third_order:
+        exterior = dense_pauli(word)
+        for power, operator in enumerate((sp.eye(32), h, h_squared)):
+            require(exterior_coefficient(operator, exterior) == zero,
+                    f"Unexpected order-{power} term for {word}")
+        require(exterior_coefficient(-h_cubed / 6, exterior)
+                == cubic_coefficient * dense_pauli(local_word),
+                f"Wrong cubic moment for {word}")
+
+    limiting_moments = [dense_pauli(local_word) for _, local_word in first_order + third_order]
+    gap = boundary_gap(limiting_moments)
+    require(gap == 4, "Wrong limiting gap for the conditional observables")
+    require(cubic_coefficient == sp.Rational(112, 125), "Wrong cubic moment scale")
+    return gap, cubic_coefficient
 
 
 def verify_weighted_path():
@@ -65,11 +111,14 @@ def verify_weighted_path():
     coefficient = sp.trace(probe * cubic) / 32
     require(coefficient == -sp.Rational(232, 125), "Wrong cubic disturbance coefficient")
     require(v * probe * v == -probe, "The witness must decay at rate two under L0")
-    return exposed_gap, end_gap, coefficient
+    gap, cubic_moment = verify_conditional_moments(h, h_squared, weights)
+    return exposed_gap, end_gap, coefficient, gap, cubic_moment
 
 
 if __name__ == "__main__":
-    exposed_gap, end_gap, coefficient = verify_weighted_path()
+    exposed_gap, end_gap, coefficient, gap, cubic_moment = verify_weighted_path()
     print(f"Cut gaps for the interior and end supports: {exposed_gap}, {end_gap}")
     print("Constant, linear and quadratic coefficients vanish exactly.")
     print(f"Cubic generator coefficient on Z_0 Z_1: {coefficient}")
+    print(f"Cubic conditional-moment coefficient: {cubic_moment}")
+    print(f"Limiting squared commutator gap of the four conditional moments: {gap}")

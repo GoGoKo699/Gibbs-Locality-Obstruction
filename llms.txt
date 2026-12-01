@@ -13,7 +13,8 @@ Scientific questions: when can a physical channel acting on a proper subsystem p
 7. references/references.bib — structured primary-source bibliography.
 8. verification/README.md — reproducibility commands and the finite checks' meaning.
 9. verification/verify.py and verification/results.json — exact implementation and recorded outputs.
-10. science/high-temperature.md — volume-uniform linear bound at scalar cut commutant and explicit cubic-disturbance channel at nonscalar cut commutant. verification/verify_high_temperature.py checks the matched path.
+10. science/high-temperature.md — volume-uniform linear bound at scalar cut commutant and explicit cubic-disturbance channel at nonscalar cut commutant.
+11. science/endpoint-converse.md — sharp cubic law at the weighted five-spin endpoint, conditional moments and a weighted commutator bound, and a necessary correction for exact stationarity. verification/verify_high_temperature.py checks the matched path.
 
 ## Educational route
 
@@ -30,7 +31,7 @@ Scientific questions: when can a physical channel acting on a proper subsystem p
 - The same generic Hamiltonian is rigid on every proper subset at all finite nonzero inverse temperatures.
 - Every term in the dynamical corollary must itself be a physical GKSL generator and must individually annihilate the Gibbs state.
 - The theorem does not exclude cancellation among individually nonstationary local terms, arbitrary non-GKSL decompositions, approximate updates, or quasi-local tails.
-- A scalar cut commutant forces linear high-temperature disturbance per unit diamond displacement at fixed bounded local scales and cut conditioning. A nonscalar commutant permits a tuned update with cubic disturbance.
+- A scalar cut commutant forces linear high-temperature disturbance per unit diamond displacement at fixed bounded local scales and cut conditioning. A nonscalar commutant permits a tuned update with cubic disturbance. On the weighted five-spin endpoint, no channel achieves a smaller order per unit diamond displacement.
 - A global replacement channel makes the spatial support bound attainable, but supplies no efficient preparation algorithm or free target-state access.
 - Exact finite ranks illustrate and audit the construction; they are not proofs of arbitrary-graph genericity.
 - The four-spin Ising comparison is established analytically for every nonzero homogeneous field and coupling. No numerical cause for the earlier published claim is established.
