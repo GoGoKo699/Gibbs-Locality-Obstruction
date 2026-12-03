@@ -4,7 +4,7 @@ Consider a fixed open chain of $`N\ge 2m`$ spins with nonzero real weights,
 
 ```math
 H=\sum_{j=1}^{N-1}w_j(X_jX_{j+1}+Z_jZ_{j+1}),
-\qquad \rho_\beta=\frac{e^{-\beta H}}{\operatorname{Tr} e^{-\beta H}}.
+\qquad \rho_\beta=\frac{e^{-\beta H}}{\mathrm{Tr} e^{-\beta H}}.
 ```
 
 Let $`A`$ consist of the first or last $`m`$ sites, and use the full-state trace norm and the local channel diamond norm. The smallest disturbance per unit displacement is
@@ -43,12 +43,12 @@ The even-index and odd-index blocks become, after row and column sign changes an
 
 ## Lower bound for arbitrary local channels
 
-Use the Jordan–Wigner ordering with $`A`$ first in this argument. Let $`a_u`$ be its $`2m`$ Majorana operators and $`P_A`$ its fermion parity. For a local exterior Majorana $`f_v`$, the global Majorana is $`b_v=P_A\otimes f_v`$. Write $`c_{uv}=\operatorname{Tr}(\rho_\beta a_u b_v)`$. Majorana cross correlations are purely imaginary. In the number-preserving, real hopping model, their matrix, up to fixed signs and a reordering of the two real components at each site, is $`2i`$ times two copies of the occupation cross covariance. Choosing the two exterior Majoranas for each of the nearest $`m`$ sites therefore gives an invertible cross matrix with inverse norm $`O(\beta^{-(2m-1)})`$.
+Use the Jordan–Wigner ordering with $`A`$ first in this argument. Let $`a_u`$ be its $`2m`$ Majorana operators and $`P_A`$ its fermion parity. For a local exterior Majorana $`f_v`$, the global Majorana is $`b_v=P_A\otimes f_v`$. Write $`c_{uv}=\mathrm{Tr}(\rho_\beta a_u b_v)`$. Majorana cross correlations are purely imaginary. In the number-preserving, real hopping model, their matrix, up to fixed signs and a reordering of the two real components at each site, is $`2i`$ times two copies of the occupation cross covariance. Choosing the two exterior Majoranas for each of the nearest $`m`$ sites therefore gives an invertible cross matrix with inverse norm $`O(\beta^{-(2m-1)})`$.
 
-Let $`\rho_A=\operatorname{Tr}_{A^c}\rho_\beta`$ and $`D=\rho_A^{1/2}`$. Wick expansion gives the ordinary tensor-product partial trace identity
+Let $`\rho_A=\mathrm{Tr}_{A^c}\rho_\beta`$ and $`D=\rho_A^{1/2}`$. Wick expansion gives the ordinary tensor-product partial trace identity
 
 ```math
-\operatorname{Tr}_{A^c}\big[(I\otimes f_v)\rho_\beta\big]
+\mathrm{Tr}_{A^c}\big[(I\otimes f_v)\rho_\beta\big]
 =\tfrac12 P_A\sum_u c_{uv}\{a_u,\rho_A\}.
 ```
 
@@ -82,7 +82,7 @@ Orthogonalize the nearest $`m`$ columns of $`M`$ in increasing exterior distance
 
 Set $`Q=U^\mathsf{T}C_{A,A}U`$ and $`V=U^\mathsf{T} M`$. By parity $`Q_{ii}=1/2`$. For $`i\ne j`$, the shortest-walk bound within $`A`$ and localization of both modes imply $`Q_{ij}=O(\beta^{|i-j|})`$. The cross row $`V_{ij}`$ vanishes for $`j\lt i`$ by orthogonality. For $`j\ge i`$, multiplying each site amplitude by the corresponding cross entry gives $`V_{ij}=O(\beta^{i+j+1})`$, including columns beyond the nearest $`m`$. Hence row $`i`$ is $`O(\beta^{2i+1})`$.
 
-For a fixed sufficiently large $`\kappa`$, choose $`p_i=(\kappa\beta^2)^{m-1-i}`$ and let $`P=\operatorname{diag}(p_i)`$. Consider the attenuation $`X_t=e^{-tP}`$ with added occupation covariance $`Y_t=Q-X_t Q X_t`$. Complete positivity follows from
+For a fixed sufficiently large $`\kappa`$, choose $`p_i=(\kappa\beta^2)^{m-1-i}`$ and let $`P=\mathrm{diag}(p_i)`$. Consider the attenuation $`X_t=e^{-tP}`$ with added occupation covariance $`Y_t=Q-X_t Q X_t`$. Complete positivity follows from
 
 ```math
 PQ+QP\succeq0,\qquad P(I-Q)+(I-Q)P\succeq0.
