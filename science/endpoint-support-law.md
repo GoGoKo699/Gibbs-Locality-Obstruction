@@ -30,7 +30,7 @@ M_{ij}=-\tfrac12 w_*\alpha_i\zeta_j\,
 \beta^{i+j+1}\big(t_{(i+j)/2}+O(\beta^2)\big).
 ```
 
-This follows by expanding $`C=\tfrac12[I-\tanh(\beta h/2)]`$. Factor the matrix of the nearest $`m`$ exterior columns into overall $`-\beta w_*/2`$, row factors $`\alpha_i\beta^i`$, column factors $`\zeta_j\beta^j`$ and a matrix tending to the parity-block matrix $`T`$ with entries $`t_{(i+j)/2}`$ on equal parities. Each leading principal minor of $`T`$ is nonzero. Taking the logarithmic derivative of the [product for $`\cosh z`$](https://dlmf.nist.gov/4.36.E2), dividing by $`z`$ and expanding around zero gives
+This follows by expanding $`C=\tfrac12[I-\tanh(\beta h/2)]`$. Factor the matrix of the nearest $`m`$ exterior columns into overall $`-\beta w_*/2`$, row factors $`\alpha_i\beta^i`$, column factors $`\zeta_j\beta^j`$ and a matrix tending to the parity-block matrix $`T`$ with entries $`t_{(i+j)/2}`$ on equal parities. Each leading principal minor of $`T`$ is nonzero. Taking the logarithmic derivative of the product for $`\cosh z`$, dividing by $`z`$ and expanding around zero gives the coefficients below. [Product identity](https://dlmf.nist.gov/4.36.E2)
 
 ```math
 (-1)^\ell t_\ell=\sum_{k=0}^{\infty}\mu_k x_k^\ell,
