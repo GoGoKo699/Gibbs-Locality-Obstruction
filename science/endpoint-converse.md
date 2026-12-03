@@ -2,6 +2,8 @@
 
 The [five-spin comparison](high-temperature.md#a-matched-five-spin-example) uses the same Hamiltonian for two updates supported on two sites. The interior update on sites 1 and 2 must disturb the Gibbs state at linear order in inverse temperature. On sites 0 and 1 at the end of the chain, a compensated jump gives cubic disturbance. Here we show that the cubic order is optimal over all local channels, including channels chosen separately at each temperature.
 
+The [endpoint support law](endpoint-support-law.md) extends the order comparison to larger terminal intervals on weighted open paths. The direct spin calculation here also identifies explicit cubic observables and the correction needed for exact stationarity on the five-spin chain.
+
 ## Statement
 
 Take the open five-spin chain with Hamiltonian
