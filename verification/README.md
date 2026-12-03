@@ -1,6 +1,6 @@
-# Exact verification
+# Verification
 
-These checks use exact rational arithmetic for commutator ranks, the Taylor coefficients of a compensated channel, and the conditional moments that determine its optimal disturbance order.
+The suite combines exact rational checks of commutator ranks and leading Taylor coefficients with high-precision checks of conditional moments and full-state disturbance.
 
 ## Run
 
@@ -10,6 +10,7 @@ Python 3.10 or newer is required. From the repository root:
 python -m pip install -r verification/requirements.txt
 python verification/verify.py
 python verification/verify_high_temperature.py
+python verification/verify_endpoint_support.py
 ```
 
 The script writes `verification/results.json` and exits unsuccessfully if an expected rank, conserved observable, or channel property fails. It accepts an optional `--output PATH`. The output records the Python and SymPy versions; no random seed is needed.
@@ -35,6 +36,12 @@ An independent check reconstructs all 15 commutator columns on the disconnected 
 ## High-temperature witness
 
 The [high-temperature verifier](verify_high_temperature.py) uses exact dense SymPy matrices with the existing dependency. It checks the weighted five-spin path with bond weights 6/5, 7/5, 8/5, and 9/5. The two equal-size supports have squared commutator gaps 144/25 on sites 1–2 and zero on sites 0–1. For the compensated jump on the end support, the constant, linear, and quadratic coefficients vanish exactly. The observable $`Z_0 Z_1`$ detects a cubic coefficient of $`-232/125`$ for the generator's action on the normalized Gibbs state. The [analytical theorem](../science/high-temperature.md#a-matched-five-spin-example) derives the corresponding fixed-time channel coefficient and the volume-uniform bounds. The same script checks that the two exterior moments on sites 2 and 3 vanish through second order, that each has leading coefficient 112/125 in the corresponding local Pauli direction, and that the limiting four-operator squared commutator gap is 4. The [endpoint converse](../science/endpoint-converse.md) uses these identities to bound every channel on the endpoint pair.
+
+## Endpoint support scaling
+
+The [endpoint support verifier](verify_endpoint_support.py) checks all leading entries of the nearest three-by-three covariance block for a weighted six-spin path using exact rational arithmetic. After stripping the distance and bond factors, the leading principal minors are $`1,-1/3,-1/135`$. The same verifier reconstructs the conditional-moment identity using full four-spin matrices and checks the sign from the exterior Majorana convention.
+
+For endpoint sizes one, two, and three, the verifier constructs the mode-dependent attenuator and tests the two positive matrices that certify its complete positivity. It reconstructs the whole Gaussian density operator in each particle-number sector and computes the trace disturbance with 45-digit working precision. At endpoint size three, the trace disturbance divided by $`\beta^5`$ is approximately 46.05, 45.56, and 45.40 for $`\beta=0.04,0.02,0.01`$, respectively. These finite checks audit the construction and scaling. The arbitrary-channel converse and the proof for all fixed endpoint sizes are on the [science page](../science/endpoint-support-law.md).
 
 ## Expected results
 

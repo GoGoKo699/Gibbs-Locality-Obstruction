@@ -88,6 +88,7 @@ The theorem is proved without sampling random Hamiltonians. An explicit bounded-
 | Exact support requirement | Every nonzero, individually Gibbs-preserving local Lindblad term has full support. A global reset shows that the support requirement is attainable as an existence statement. | [Local updates](local-updates.md) |
 | High-temperature disturbance | At bounded local scales a scalar cut commutant forces linear disturbance per unit diamond displacement. A nonscalar cut commutant permits a tuned update with cubic disturbance. | [High-temperature bounds](high-temperature.md) |
 | Sharp cubic example | Two local conditional observables first appearing at cubic order make the endpoint disturbance order sharp on the weighted five-spin chain. | [Endpoint converse](endpoint-converse.md) |
+| Endpoint support law | On a fixed weighted $`XX+ZZ`$ path with nonzero bonds and at least $`m`$ exterior sites, the optimum disturbance per unit diamond displacement is $`\Theta(\beta^{2m-1})`$ for an $`m`$-spin endpoint. | [Endpoint support law](endpoint-support-law.md) |
 | Open Ising chain | All nonzero fields and couplings imply rigidity on every proper contiguous interval. | [Examples](examples.md#open-ising-chain) |
 | Four-spin Ising chain | For homogeneous nonzero field and coupling, rigidity holds on every proper subset, including disconnected triples. | [Four-spin proof](examples.md#four-spin-ising-chain) |
 | Exceptional families | Classical commuting models, disconnected graphs, and certain spatial symmetries admit nontrivial proper-support preservers. | [Examples and exceptions](examples.md) |
@@ -99,6 +100,8 @@ For the stated class of exact physical updates, finite spatial support is not me
 The exact graph theorem determines the support required. The endpoint converse gives a correction-norm lower bound for this particular chain and endpoint generator. It also leaves room for local operations whose effects cancel, gates in a circuit that individually change the target state, and globally supported generators with rapidly decaying tails. These distinctions are developed with explicit examples in [Local updates](local-updates.md).
 
 The [high-temperature theorem](high-temperature.md) gives size-uniform quantitative bounds for one update at bounded local scales. Its hypotheses involve the conditioning of the interaction coefficients at the update boundary.
+
+For terminal intervals on finite weighted paths, the [endpoint support law](endpoint-support-law.md) relates the disturbance exponent to the number of supported spins. Its constants are for fixed geometry and weights.
 
 For attribution and the precise relation to prior Gibbs-sampler questions, see [Related work](../references/related-work.md). For finite exact calculations and their scope, see [Verification](../verification/README.md).
 
