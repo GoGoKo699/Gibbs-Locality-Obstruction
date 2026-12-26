@@ -123,13 +123,18 @@ def check_conditional_moments():
     print("Wick conditional-moment identity passes in the full four-spin space.")
 
 
-def support_channel(support_size, beta):
-    site_count = 2 * support_size
+def support_channel(support_size, beta, exterior_size):
+    site_count = support_size + exterior_size
     covariance = occupation_covariance(site_count, beta)
     support = list(range(support_size - 1, -1, -1))
     exterior = list(range(support_size, site_count))
     cross = submatrix(covariance, support, exterior)
-    modes, _ = mp.qr(cross)
+    # Complete a short sequence of measured columns with coordinate vectors.
+    basis = mp.eye(support_size)
+    for j in range(exterior_size):
+        for i in range(support_size):
+            basis[i, j] = cross[i, j]
+    modes, _ = mp.qr(basis)
     q = modes.T * submatrix(covariance, support, support) * modes
     v = modes.T * cross
     rates = [(8 * beta**2) ** (support_size - 1 - i) for i in range(support_size)]
@@ -163,25 +168,30 @@ def support_channel(support_size, beta):
     for i in range(support_size):
         for j in range(support_size):
             original[i, j] = final[i, j] = q[i, j]
-            exterior_i, exterior_j = i + support_size, j + support_size
-            original[exterior_i, exterior_j] = final[exterior_i, exterior_j] = block[i, j]
+        for j in range(exterior_size):
             original[i, j + support_size] = original[j + support_size, i] = v[i, j]
             final[i, j + support_size] = final[j + support_size, i] = x[i, i] * v[i, j]
+    for i in range(exterior_size):
+        for j in range(exterior_size):
+            row, col = i + support_size, j + support_size
+            original[row, col] = final[row, col] = block[i, j]
+    for i in range(exterior_size, support_size):
+        assert mp.norm(v[i, :]) < mp.mpf("1e-35")
     return minimum, original, final
 
 
 def check_finite_scaling():
     """Read the exponent from the full state, with no determinant underflow."""
-    for support_size in (1, 2, 3):
+    for support_size, exterior_size in ((1, 1), (2, 2), (3, 3), (2, 1), (3, 1), (3, 2)):
         exponent = 2 * support_size - 1
         ratios = []
         for beta in (mp.mpf("0.04"), mp.mpf("0.02"), mp.mpf("0.01")):
-            minimum, original, final = support_channel(support_size, beta)
+            minimum, original, final = support_channel(support_size, beta, exterior_size)
             difference = gaussian_density(original) - gaussian_density(final)
             norm = sum(abs(value) for value in mp.eigsy(difference, eigvals_only=True))
             ratios.append(norm / beta**exponent)
             print(
-                f"m={support_size}, beta={mp.nstr(beta, 3)}, "
+                f"m={support_size}, exterior={exterior_size}, beta={mp.nstr(beta, 3)}, "
                 f"CP margin={mp.nstr(minimum, 6)}, trace / beta^{exponent}={mp.nstr(ratios[-1], 6)}"
             )
         assert min(ratios) > 0

@@ -11,9 +11,10 @@ python -m pip install -r verification/requirements.txt
 python verification/verify.py
 python verification/verify_high_temperature.py
 python verification/verify_endpoint_support.py
+python verification/verify_boundary.py
 ```
 
-The script writes `verification/results.json` and exits unsuccessfully if an expected rank, conserved observable, or channel property fails. It accepts an optional `--output PATH`. The output records the Python and SymPy versions; no random seed is needed.
+The first script writes `verification/results.json` and exits unsuccessfully if an expected rank, conserved observable, or channel property fails. It accepts an optional `--output PATH`. The output records the Python and SymPy versions; no random seed is needed.
 
 ## What is computed
 
@@ -94,3 +95,9 @@ The channel characterization is due to Lie and Ng, *Physical Review A* **108**, 
 ## Cost and limits
 
 For a Hamiltonian with $`T`$ Pauli terms, assembling a support matrix takes $`O(nT4^{|A|})`$ elementary Pauli operations. Exact Gaussian elimination is exponential in the support size; a dense arithmetic-operation bound is $`O(4^n(4^{|A|})^2)`$, with additional rational bit growth. The largest matrix used here is $`256\times63`$; there are 19 rank computations in total. This is a small-system verification tool, not a many-body scalability benchmark. Runtime is printed by the script, while the JSON omits timing so its scientific content remains reproducible.
+
+## Short exteriors
+
+[Boundary propagation](../science/boundary-propagation.md) uses several weightings of the same conditional moment. The [exact check](verify_boundary.py) expands the unnormalized four-spin Gibbs operator through degree three with bond weights 1, 2 and 3. The normalization cancels in the score equation. With site 3 outside, the traceless commutant on sites 0–2 has dimensions 15, 3 and 0 at depths zero, one and two. Removing just the first $`ZZ`$ term changes the last dimension to one.
+
+The [Gaussian check](verify_endpoint_support.py) includes support/exterior sizes (2,1), (3,1) and (3,2). It tests the completed basis, physical auxiliary covariance, exact marginal target to numerical tolerance and full-state trace change. For (3,1) the trace change divided by $`\beta^5`$ is approximately 46.04, 45.42 and 45.11 at $`\beta=0.04,0.02,0.01`$ respectively, for the hopping weights specified in the script. These sample ratios test the channel construction. The all-channel lower bound uses the proof.
