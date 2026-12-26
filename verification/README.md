@@ -101,3 +101,9 @@ For a Hamiltonian with $`T`$ Pauli terms, assembling a support matrix takes $`O(
 [Boundary propagation](../science/boundary-propagation.md) uses several weightings of the same conditional moment. The [exact check](verify_boundary.py) expands the unnormalized four-spin Gibbs operator through degree three with bond weights 1, 2 and 3. The normalization cancels in the score equation. With site 3 outside, the traceless commutant on sites 0–2 has dimensions 15, 3 and 0 at depths zero, one and two. Removing just the first $`ZZ`$ term changes the last dimension to one.
 
 The [Gaussian check](verify_endpoint_support.py) includes support/exterior sizes (2,1), (3,1) and (3,2). It tests the completed basis, physical auxiliary covariance, exact marginal target to numerical tolerance and full-state trace change. For (3,1) the trace change divided by $`\beta^5`$ is approximately 46.04, 45.42 and 45.11 at $`\beta=0.04,0.02,0.01`$ respectively, for the hopping weights specified in the script. These sample ratios test the channel construction. The all-channel lower bound uses the proof.
+
+## Optimal disturbance
+
+Run `python verification/verify_optimal_disturbance.py` with the same SymPy environment. It checks coefficient cancellation through twice each order and positive definiteness through depth nine. For the [branching example](../science/optimal-disturbance.md#a-branching-example) the first two commutators of the seed commute with both exterior Pauli directions. The third reaches the exterior.
+
+The direct matrix calculation uses the four generator terms on the unnormalized exponential. The maximum absolute entry is zero at degrees zero through four and $`7306/3`$ at degree five. Dividing by the partition function divides this leading coefficient by 32. This checks the generator residual on one tree. The all-depth positivity proof and the passage to the channel are in [the theorem](../science/optimal-disturbance.md).

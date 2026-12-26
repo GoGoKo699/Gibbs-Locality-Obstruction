@@ -88,6 +88,7 @@ The theorem is proved without sampling random Hamiltonians. An explicit bounded-
 | Exact support requirement | Every nonzero, individually Gibbs-preserving local Lindblad term has full support. A global reset shows that the support requirement is attainable as an existence statement. | [Local updates](local-updates.md) |
 | High-temperature disturbance | At bounded local scales a scalar cut commutant forces linear disturbance per unit diamond displacement. A nonscalar cut commutant permits a tuned update with cubic disturbance. | [High-temperature bounds](high-temperature.md) |
 | Sharp cubic example | Two local conditional observables first appearing at cubic order make the endpoint disturbance order sharp on the weighted five-spin chain. | [Endpoint converse](endpoint-converse.md) |
+| Optimal high-temperature power | For any fixed finite system, the first full boundary depth $`d`$ gives optimal normalized disturbance $`\Theta(\beta^{2d+1})`$. If no such depth exists there is a nonidentity exact update. | [General construction](optimal-disturbance.md) |
 | Endpoint support law | On a fixed weighted $`XX+ZZ`$ path with nonzero bonds and at least one exterior site, the optimum disturbance per unit diamond displacement is $`\Theta(\beta^{2m-1})`$ for an $`m`$-spin endpoint. | [Endpoint support law](endpoint-support-law.md) |
 | Open Ising chain | All nonzero fields and couplings imply rigidity on every proper contiguous interval. | [Examples](examples.md#open-ising-chain) |
 | Four-spin Ising chain | For homogeneous nonzero field and coupling, rigidity holds on every proper subset, including disconnected triples. | [Four-spin proof](examples.md#four-spin-ising-chain) |
@@ -101,7 +102,7 @@ The exact graph theorem determines the support required. The endpoint converse g
 
 The [high-temperature theorem](high-temperature.md) gives size-uniform quantitative bounds for one update at bounded local scales. Its hypotheses involve the conditioning of the interaction coefficients at the update boundary.
 
-For terminal intervals on finite weighted paths, the [endpoint support law](endpoint-support-law.md) relates the disturbance exponent to the number of supported spins. Its constants are for fixed geometry and weights. The [boundary test](boundary-propagation.md) also gives a lower bound whenever the iterated boundary commutators generate the full local algebra.
+For terminal intervals on finite weighted paths, the [endpoint support law](endpoint-support-law.md) relates the disturbance exponent to the number of supported spins. Its constants are for fixed geometry and weights. The [boundary test](boundary-propagation.md) gives the general lower bound. A [local Lindblad generator](optimal-disturbance.md) attains the same order without the path assumption.
 
 For attribution and the precise relation to prior Gibbs-sampler questions, see [Related work](../references/related-work.md). For finite exact calculations and their scope, see [Verification](../verification/README.md).
 

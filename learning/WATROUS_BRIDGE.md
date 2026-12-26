@@ -313,3 +313,9 @@ The proof is complete only when its assumptions and exceptions remain visible.
 | Allow small errors for one supported operation. | A scalar cut commutant gives linear disturbance, as for the interior pair on the weighted five-spin path. A terminal block of $`m`$ sites on a fixed weighted path has exponent $`2m-1`$ with at least one exterior site. |
 
 The exact support theorem and the high-temperature comparison answer complementary questions about a single physical operation. The [milestones](MILESTONES.md) organize the derivations, examples, and checks into a progression; the [science pages](../science/model.md) remain the authoritative statements and proofs.
+
+## From a positive matrix to an optimal update
+
+Use [Watrous section 2.2.2](https://jhwatrous.github.io/TQI.2.pdf) on Kraus representations and [section 3.3](https://jhwatrous.github.io/TQI.3.pdf) on channel distance for [the general construction](../science/optimal-disturbance.md). At depth one the two generator directions are $`J`$ and $`\beta[H,J]`$. The gain matrix has diagonal entries one and both off-diagonal entries $`-1/4`$. Its eigenvalues are $`3/4`$ and $`5/4`$. Multiply the corresponding normalized sum and difference of the directions by the square roots of these eigenvalues to get two Kraus operators for the gain map.
+
+The gain map alone need not preserve trace. Check the drift against its adjoint applied to the identity to see how the generator restores trace preservation. Then check the polynomial identity for $`q_1(x)=1-x/2`$ through degree two. The gain and drift together give cubic disturbance, while the channel at zero inverse temperature still damps coherences. The commutator construction and its extension to all depths are derived in the project.

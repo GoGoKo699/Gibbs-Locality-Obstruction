@@ -4,7 +4,7 @@
 
 Take a weighted open $`XX+ZZ`$ chain. If three spins lie inside the update and just one lies outside, the cross covariance has a single column. It cannot be inverted to obtain three independent local directions. Yet the optimum disturbance still scales as $`\beta^5`$. The missing directions come from the way the **local marginal** weights the two sides of the same boundary observable.
 
-Here is a lower bound for general finite systems. It yields the sharp exponent on this chain with any nonempty exterior. The [construction](endpoint-support-law.md#local-channel-attaining-the-order) uses the quadratic structure of the chain.
+Here is a lower bound for general finite systems. It yields the sharp exponent on this chain with any nonempty exterior. The [construction](endpoint-support-law.md#local-channel-attaining-the-order) uses the quadratic structure of the chain. The [general construction](optimal-disturbance.md) attains the same order for the first successful depth of the test.
 
 ## A finite-dimensional test
 
@@ -113,4 +113,4 @@ For any fixed finite Hamiltonian with scalar local commutant, the test succeeds 
 
 In the finite-dimensional algebra decomposition into blocks $`M_r\otimes I_s`$, continuous conjugation fixes each minimal central projection because there are finitely many. Within a block expand $`H_A`$ in an operator basis on the multiplicity factor containing the identity. Commutation with every $`X\otimes I_s`$ must stay inside the block algebra. Thus each coefficient of a nonidentity basis direction commutes with all $`X`$ and is scalar. This writes $`H_A`$ as an algebra element plus a commutant element. If the algebra were proper, its commutant would contain a nonscalar observable commuting with $`H_A`$. Use the commutant part itself if nonscalar, or any nonscalar Hermitian member otherwise. This observable would commute with every boundary coefficient too, hence with the full Hamiltonian after extension by identity. That contradicts the hypothesis.
 
-The resulting power is a general lower bound. Sharpness away from the stated path family needs a separate construction. See [related work](../references/related-work.md#boundary-propagation) for the distinction from exact preservation and recoverability.
+The resulting power is a general lower bound. At the first depth where the algebra is full, the [general local construction](optimal-disturbance.md) attains this power on every fixed finite system. See [related work](../references/related-work.md#boundary-propagation) for the distinction from exact preservation and recoverability.
