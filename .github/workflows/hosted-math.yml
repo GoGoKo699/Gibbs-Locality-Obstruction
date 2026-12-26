@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '3796c50ce656dc9b7b14affa0732ba7ea7e11610'
+      CAPTURE_REVISION: '9de69c021e29a69c1ea91183240d0145c0904ca5'
       PROOF_PAGE: 'science/boundary-propagation.md'
     steps:
       - name: Check out validation helper source
