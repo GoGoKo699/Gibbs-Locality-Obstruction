@@ -126,11 +126,17 @@ Only terms touching the site of $`P_j`$ contribute to this commutator. Replacing
 
 ```math
 \frac{\|(L_\beta\otimes\mathrm{id})(\rho_\beta)\|_1}{\beta^3}
-\le e^x\!\left[
-(c_1+c_0\|H_A\|_\infty)M+
-(c_1+\beta c_2)J_A^2/2+c_2 J_A+
-(c_0+\beta c_1+\beta^2 c_2)e^x J_A^3/6
-\right].
+\le e^x(B_1+B_2).
+```
+
+Here the two contributions are
+
+```math
+\begin{aligned}
+B_1&=(c_1+c_0\|H_A\|_\infty)M,\\
+B_2&=(c_1+\beta c_2)J_A^2/2+c_2 J_A\\
+&\quad +(c_0+\beta c_1+\beta^2 c_2)e^x J_A^3/6.
+\end{aligned}
 ```
 
 At fixed $`t>0`$, apply the local channel $`E_\beta=e^{tL_\beta}`$ to the Gibbs state. Integration and trace-norm contractivity bound the channel disturbance by $`t\|(L_\beta\otimes\mathrm{id})(\rho_\beta)\|_1`$. A balanced superposition from the two eigenspaces of $`V`$ witnesses $`\|E_0-\mathrm{id}\|_\diamond\ge 1-e^{-2t}`$. The semigroup difference formula bounds $`\|E_\beta-E_0\|_\diamond\le t(\beta c_1+\beta^2c_2)`$. This keeps the displacement bounded away from zero at sufficiently small $`\beta`$. Mixing the channel with the identity reduces its displacement and disturbance by the same factor.
