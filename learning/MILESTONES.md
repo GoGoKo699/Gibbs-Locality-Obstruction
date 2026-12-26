@@ -345,13 +345,13 @@ The map covers the project’s central understanding targets. Detailed algebra, 
 
 **Central question.** Why do two supports with exact rigidity have different disturbance scales near infinite temperature?
 
-**Understanding target.** Identify the cut coefficients on the matched five-spin path and use the cubic exterior moments to recover the commutator directions missing at first order. For a three-spin endpoint compare two cases. Calculate the leading covariance determinant with three exterior spins. With a single exterior spin, recover both new Pauli directions at each successive commutator depth and explain why fifth order remains sharp. Explain how a physical attenuator leaves the support marginal fixed while changing the whole state.
+**Understanding target.** Identify the cut coefficients on the matched five-spin path and use the cubic exterior moments to recover the commutator directions missing at first order. For a three-spin endpoint compare two cases. Calculate the leading covariance determinant with three exterior spins. With a single exterior spin, recover both new Pauli directions at each successive commutator depth and explain why fifth order remains sharp. For a branching interaction, construct the supported commutators and explain how the Padé coefficients give both a positive gain map and the matching disturbance power. Explain how a physical attenuator leaves the support marginal fixed while changing the whole state.
 
 **Dependencies and story role.** Depends on M03, M07, M09–M10, M16, M22, and M27. It links the exact result to the quantitative high-temperature behavior of an update.
 
 **Conceptual connection.** Exact rigidity follows from the full Hamiltonian. The first-order moments see only the boundary spin of the endpoint pair. Weighting a single boundary test on the left and right by the marginal recovers local information at successive depths. The channel construction can leave some cross-covariance rows identically zero.
 
-**Sources.** [High-temperature theorem and matched path](../science/high-temperature.md) · [Endpoint converse](../science/endpoint-converse.md) · [Endpoint support law](../science/endpoint-support-law.md) · [Boundary propagation](../science/boundary-propagation.md) · [Measuring the disturbance](WATROUS_BRIDGE.md#measuring-the-disturbance) · [Endpoint support checks](../verification/README.md#endpoint-support-scaling).
+**Sources.** [High-temperature theorem and matched path](../science/high-temperature.md) · [Endpoint converse](../science/endpoint-converse.md) · [Endpoint support law](../science/endpoint-support-law.md) · [Boundary propagation](../science/boundary-propagation.md) · [Optimal disturbance](../science/optimal-disturbance.md) · [Gain matrix](WATROUS_BRIDGE.md#from-a-positive-matrix-to-an-optimal-update) · [Measuring the disturbance](WATROUS_BRIDGE.md#measuring-the-disturbance) · [Endpoint support checks](../verification/README.md#endpoint-support-scaling).
 
 ### M29 — Attribution, exact evidence, and the earlier Ising claim
 
@@ -369,11 +369,11 @@ The map covers the project’s central understanding targets. Detailed algebra, 
 
 **Central question.** What does Gibbs Locality Obstruction establish, and how does each part of the argument support that conclusion?
 
-**Understanding target.** Give a connected account from exact global preservation and the known channel criterion through the weighted boundary mechanism, graph propagation, and polynomial genericity to the tight full-support requirement. Include the explicit exceptions and explain the sharp exponent $`2m-1`$ for a fixed weighted path with even one exterior spin.
+**Understanding target.** Give a connected account from exact global preservation and the known channel criterion through the weighted boundary mechanism, graph propagation, and polynomial genericity to the tight full-support requirement. Explain why first full boundary depth $`d`$ determines the optimal exponent $`2d+1`$ for a fixed finite system. Include the explicit exceptions and explain the sharp exponent $`2m-1`$ for a fixed weighted path with even one exterior spin.
 
 **Dependencies and story role.** Integrates M22 and M24–M29, drawing on the whole map. It completes the narrative phase with the contribution, mechanism, evidence, and scope together.
 
 **Conceptual connection.** Generic two-body interactions can make every proper subsystem sensitive to any nonidentity physical update, even at finite high temperature. The resulting obstruction concerns exact individually preserving operations and leaves the stated broader thermalization mechanisms available.
 
-**Sources.** [Repository overview](../README.md) · [Model and principal theorem](../science/model.md) · [Hamiltonian proof](../science/hamiltonian-rigidity.md) · [Dynamical interpretation](../science/local-updates.md) · [Endpoint support law](../science/endpoint-support-law.md) · [Source comparison](../references/related-work.md) · [Watrous bridge](WATROUS_BRIDGE.md).
+**Sources.** [Repository overview](../README.md) · [Model and principal theorem](../science/model.md) · [Hamiltonian proof](../science/hamiltonian-rigidity.md) · [Dynamical interpretation](../science/local-updates.md) · [Endpoint support law](../science/endpoint-support-law.md) · [General upper bound](../science/optimal-disturbance.md) · [Source comparison](../references/related-work.md) · [Watrous bridge](WATROUS_BRIDGE.md).
 
