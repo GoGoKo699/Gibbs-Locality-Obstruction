@@ -22,6 +22,8 @@ Here “generic” means an open dense set of full measure in the real coefficie
 
 The [optimal update](science/optimal-disturbance.md) uses only the supported region. Choose an observable invisible to the boundary through depth $`d-1`$, compute its first $`d`$ commutators and combine them into a physical dissipative evolution. The channel changes some input by a fixed amount even as its effect on the Gibbs state vanishes. On a weighted path an endpoint of $`m`$ spins has $`d=m-1`$. A [branching tree](science/optimal-disturbance.md#a-branching-example) illustrates the same law beyond a chain.
 
+**What if the bath grows?** A [one-shell certificate](science/local-certificate.md) gives the same optimal exponent uniformly over bounded-degree baths with bounded interactions, a bounded update region and a positive lower bound on its depth-d commutator gap. Measuring the region and its neighbors already witnesses the lower bound.
+
 ## Principal results
 
 | Result | Meaning |
@@ -75,6 +77,7 @@ python verification/verify_high_temperature.py
 python verification/verify_endpoint_support.py
 python verification/verify_boundary.py
 python verification/verify_optimal_disturbance.py
+python verification/verify_local_certificate.py
 ~~~
 
 The suite uses exact arithmetic for the Pauli commutant ranks, compensated jump, cubic conditional moments and leading endpoint-support covariance coefficients. Separate dense checks audit tensor ordering, the Wick conditional-moment identity, complete positivity and the resulting full-state trace disturbances for endpoint sizes one through three.

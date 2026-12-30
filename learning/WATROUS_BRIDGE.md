@@ -319,3 +319,7 @@ The exact support theorem and the high-temperature comparison answer complementa
 Use [Watrous section 2.2.2](https://jhwatrous.github.io/TQI.2.pdf) on Kraus representations and [section 3.3](https://jhwatrous.github.io/TQI.3.pdf) on channel distance for [the general construction](../science/optimal-disturbance.md). At depth one the two generator directions are $`J`$ and $`\beta[H,J]`$. The gain matrix has diagonal entries one and both off-diagonal entries $`-1/4`$. Its eigenvalues are $`3/4`$ and $`5/4`$. Multiply the corresponding normalized sum and difference of the directions by the square roots of these eigenvalues to get two Kraus operators for the gain map.
 
 The gain map alone need not preserve trace. Check the drift against its adjoint applied to the identity to see how the generator restores trace preservation. Then check the polynomial identity for $`q_1(x)=1-x/2`$ through degree two. The gain and drift together give cubic disturbance, while the channel at zero inverse temperature still damps coherences. The commutator construction and its extension to all depths are derived in the project.
+
+## From matrices to growing baths
+
+For [the uniform depth law](../science/local-certificate.md), use §§1.1.3 and 3.3 to distinguish the trace norm of a local state difference from the diamond norm of the update. The matrix size in the divided differences stays fixed. Schatten Hölder lets the bath Gibbs powers absorb the dimension in the separate global remainder estimate.

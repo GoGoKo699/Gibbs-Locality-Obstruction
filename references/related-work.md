@@ -128,3 +128,7 @@ Among the primary works compared above, the exact state-level criterion is alrea
 [Lie and Ng](https://arxiv.org/abs/2303.02376) supply the exact sensitivity criterion. [Hahn et al., Theorem 1](https://doi.org/10.1103/m5zb-z4nn) control the steady state of a truncated sampler. The [boundary test](../science/boundary-propagation.md) supplies the lower bound on the immediate change made by one channel. The earlier [Gaussian update](../science/endpoint-support-law.md) attains it on a chain while preserving the support marginal exactly.
 
 The [general construction](../science/optimal-disturbance.md) uses the classical diagonal Padé formula for the exponential, derived there for completeness. The new step is to apply decreasing polynomial orders to successive supported commutators. Their combined coefficient matrix is positive and the residual matches the lower-bound exponent. This result optimizes over single updates of a fixed finite system. It does not bound the mixing time or stationary error when many generators are combined.
+
+## A growing exterior
+
+[Capel, Moscolari, Teufel and Wessel](https://arxiv.org/abs/2310.09182) connect decay of correlations with stability of local Gibbs data under Hamiltonian perturbations. The [one-shell bound](../science/local-certificate.md) instead optimizes the immediate disturbance by a channel on the fixed input Gibbs state. It combines the local expansion above with the depth argument, using a sandwiched Taylor remainder to avoid a bath-volume factor.

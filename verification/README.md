@@ -107,3 +107,7 @@ The [Gaussian check](verify_endpoint_support.py) includes support/exterior sizes
 Run `python verification/verify_optimal_disturbance.py` with the same SymPy environment. It checks coefficient cancellation through twice each order and positive definiteness through depth nine. For the [branching example](../science/optimal-disturbance.md#a-branching-example) the first two commutators of the seed commute with both exterior Pauli directions. The third reaches the exterior.
 
 The direct matrix calculation uses the four generator terms on the unnormalized exponential. The maximum absolute entry is zero at degrees zero through four and $`7306/3`$ at degree five. Dividing by the partition function divides this leading coefficient by 32. This checks the generator residual on one tree. The all-depth positivity proof and the passage to the channel are in [the theorem](../science/optimal-disturbance.md).
+
+## One-shell witness
+
+Run `python verification/verify_local_certificate.py` with the same SymPy requirements. On two through four sites it expands the depth-one generator directly, with a transverse field and a ZZ boundary bond. It checks that the first three coefficients vanish and that a cubic coefficient survives tracing out sites beyond the neighbor. The rows report system size and the largest absolute entry of that normalized local coefficient. Uniformity in volume is established in the [proof](../science/local-certificate.md).
