@@ -369,7 +369,7 @@ The map covers the project’s central understanding targets. Detailed algebra, 
 
 **Central question.** What does Gibbs Locality Obstruction establish, and how does each part of the argument support that conclusion?
 
-**Understanding target.** Give a connected account from exact global preservation and the known channel criterion through the weighted boundary mechanism, graph propagation, and polynomial genericity to the tight full-support requirement. Explain why first full boundary depth $`d`$ determines the optimal exponent $`2d+1`$ for a fixed finite system. Include the explicit exceptions and explain the sharp exponent $`2m-1`$ for a fixed weighted path with even one exterior spin.
+**Understanding target.** Give a connected account from exact global preservation and the known channel criterion through the weighted boundary mechanism, graph propagation, and polynomial genericity to the tight full-support requirement. Explain why first full boundary depth $`d`$ determines the optimal exponent $`2d+1`$ for a fixed finite system. Explain how [the one-shell estimate](../science/local-certificate.md) controls both sides uniformly under a local gap. Include the explicit exceptions and explain the sharp exponent $`2m-1`$ for a fixed weighted path with even one exterior spin.
 
 **Dependencies and story role.** Integrates M22 and M24–M29, drawing on the whole map. It completes the narrative phase with the contribution, mechanism, evidence, and scope together.
 

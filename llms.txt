@@ -20,6 +20,8 @@ Scientific questions: when can a physical channel acting on a proper subsystem p
 
 14. science/optimal-disturbance.md — optimal fixed-system exponent 2d+1 at the first full boundary depth d. A strictly local Padé construction matches the lower bound. verification/verify_optimal_disturbance.py checks the five-spin tree and coefficient identities.
 
+15. science/local-certificate.md — a bounded neighborhood witnesses the lower bound at any fixed depth. Uniformity over growing baths requires a quantitative gap and bounded local geometry. verification/verify_local_certificate.py checks a depth-one example with a variable exterior.
+
 ## Educational route
 
 - learning/MILESTONES.md — exactly thirty shared project understanding targets, M01–M30: twelve background/preliminaries milestones followed by eighteen narrative/innovation milestones. Each has a central question, target, dependencies, conceptual connection, and source pointers.
