@@ -117,3 +117,7 @@ Use five spins numbered zero through four, with spin zero outside. Take $`XX+ZZ`
 Take $`J=X_3`$. The three polynomials are $`1-x/2+x^2/12`$, $`1-x/2`$ and $`1`$. The [direct five-spin check](../verification/README.md#optimal-disturbance) finds the first nonzero generator residual at degree five. The same depth can occur on a path, where the [Gaussian construction](endpoint-support-law.md) has the extra property of preserving the interior marginal exactly. The general proof needs no such property.
 
 [Back to the overview](../README.md) · [Scientific comparisons](../references/related-work.md#optimal-disturbance)
+
+## One update for an interval of temperatures
+
+For a fixed finite system of first full depth d, the least worst-case disturbance per unit displacement over inverse temperatures b through b+w is of order b^(2d+1)+w when 0 ≤ w ≤ b and b tends to zero. See the [derivation and assumptions](temperature-band.md).

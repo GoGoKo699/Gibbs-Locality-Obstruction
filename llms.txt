@@ -52,3 +52,7 @@ For study, follow learning/MILESTONES.md with learning/WATROUS_BRIDGE.md and its
 
 README.md is the repository entrypoint. Each scientific result has one canonical proof home; cross-links connect the account.
 
+## One update for an interval of temperatures
+
+- [Argument and assumptions](science/temperature-band.md) — For a fixed finite system of first full depth d, the least worst-case disturbance per unit displacement over inverse temperatures b through b+w is of order b^(2d+1)+w when 0 ≤ w ≤ b and b tends to zero.
+- [Finite example](verification/check_temperature_band.py) — A direct two-spin Gibbs calculation checks the marginal difference quotient at relative and cubic widths. It does not optimize over channels.

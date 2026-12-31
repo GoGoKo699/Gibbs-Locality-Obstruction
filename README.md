@@ -92,6 +92,12 @@ The high-temperature bounds concern one local channel acting on the whole Gibbs 
 
 The [four-spin Ising proof](science/examples.md#four-spin-ising-chain) also gives a precise mathematical comparison with an earlier numerical stabilization claim. The [related-work account](references/related-work.md) states the incompatibility and the limits of what can be inferred about that computation.
 
+## One update for an interval of temperatures
+
+For a fixed finite system of first full depth d, the least worst-case disturbance per unit displacement over inverse temperatures b through b+w is of order b^(2d+1)+w when 0 ≤ w ≤ b and b tends to zero.
+
+[Proof and scope](science/temperature-band.md) · [Reproduce the calculation](verification/README.md#temperature-band)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

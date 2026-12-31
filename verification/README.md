@@ -111,3 +111,21 @@ The direct matrix calculation uses the four generator terms on the unnormalized 
 ## One-shell witness
 
 Run `python verification/verify_local_certificate.py` with the same SymPy requirements. On two through four sites it expands the depth-one generator directly, with a transverse field and a ZZ boundary bond. It checks that the first three coefficients vanish and that a cubic coefficient survives tracing out sites beyond the neighbor. The rows report system size and the largest absolute entry of that normalized local coefficient. Uniformity in volume is established in the [proof](../science/local-certificate.md).
+
+## Temperature band
+
+[Proof](../science/temperature-band.md) · [Script](check_temperature_band.py)
+
+A direct two-spin Gibbs calculation checks the marginal difference quotient at relative and cubic widths. It does not optimize over channels.
+
+Run with Python 3.11 or later with NumPy and SciPy at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_temperature_band.py
+```
+
+Expected output follows.
+
+```text
+Two widths and two temperatures recover the interior term
+```
