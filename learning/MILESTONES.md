@@ -377,3 +377,8 @@ The map covers the project’s central understanding targets. Detailed algebra, 
 
 **Sources.** [Repository overview](../README.md) · [Model and principal theorem](../science/model.md) · [Hamiltonian proof](../science/hamiltonian-rigidity.md) · [Dynamical interpretation](../science/local-updates.md) · [Endpoint support law](../science/endpoint-support-law.md) · [General upper bound](../science/optimal-disturbance.md) · [Source comparison](../references/related-work.md) · [Watrous bridge](WATROUS_BRIDGE.md).
 
+## One update for an interval of temperatures
+
+Why does subtracting the two marginal equations reveal the interior Hamiltonian even when a single thermal marginal can be preserved exactly?
+
+[Starting result](../science/optimal-disturbance.md) · [Solution](../science/temperature-band.md) · [Finite example](../verification/check_temperature_band.py)
