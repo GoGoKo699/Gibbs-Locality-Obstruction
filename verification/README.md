@@ -129,3 +129,9 @@ Expected output follows.
 ```text
 Two widths and two temperatures recover the interior term
 ```
+
+## How fast does disturbance fall as the support grows?
+
+[Proof](../science/growing-endpoints.md)
+
+Run `python3 verification/check_growing_endpoints.py` from the repository root with NumPy. The test solves weighted equations in the energy basis of two and four spins and compares the reconstructed orbit with a commuting control. The final line is `OK`. The finite test illustrates the argument. The general guarantee follows from the proof.

@@ -323,3 +323,13 @@ The gain map alone need not preserve trace. Check the drift against its adjoint 
 ## From matrices to growing baths
 
 For [the uniform depth law](../science/local-certificate.md), use §§1.1.3 and 3.3 to distinguish the trace norm of a local state difference from the diamond norm of the update. The matrix size in the divided differences stays fixed. Schatten Hölder lets the bath Gibbs powers absorb the dimension in the separate global remainder estimate.
+
+<a name="growing-endpoints"></a>
+
+## How fast does disturbance fall as the support grows?
+
+Why does a spin at the far end provide information about the whole chain? Compare zero field with a chain having all fields and bonds equal to one.
+
+**Solution.** With no field the endpoint Z commutes with the Hamiltonian and its modular orbit is one-dimensional. With unit fields and bonds, commutation moves along a path of 4m Majoranas, with a nonzero coefficient at each newly reached vertex. Interpolation controls the cost of reconstructing this basis.
+
+[Full argument](../science/growing-endpoints.md) · [Check the calculation](../verification/check_growing_endpoints.py)
