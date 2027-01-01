@@ -98,7 +98,12 @@ For a fixed finite system of first full depth d, the least worst-case disturbanc
 
 [Proof and scope](science/temperature-band.md) · [Reproduce the calculation](verification/README.md#temperature-band)
 
+## How fast does disturbance fall as the support grows?
+
+At fixed sufficiently small positive inverse temperature on the open unit Ising chain of 2m spins, the least global trace disturbance per diamond displacement on the first m spins decays exponentially in m, excluding faster decay.
+
+[Derivation and scope](science/growing-endpoints.md) · [Worked example](learning/WATROUS_BRIDGE.md#growing-endpoints) · [Finite check](verification/check_growing_endpoints.py)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
-

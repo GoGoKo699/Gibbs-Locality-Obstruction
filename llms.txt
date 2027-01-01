@@ -56,3 +56,7 @@ README.md is the repository entrypoint. Each scientific result has one canonical
 
 - [Argument and assumptions](science/temperature-band.md) — For a fixed finite system of first full depth d, the least worst-case disturbance per unit displacement over inverse temperatures b through b+w is of order b^(2d+1)+w when 0 ≤ w ≤ b and b tends to zero.
 - [Finite example](verification/check_temperature_band.py) — A direct two-spin Gibbs calculation checks the marginal difference quotient at relative and cubic widths. It does not optimize over channels.
+
+How fast does disturbance fall as the support grows?
+At fixed sufficiently small positive inverse temperature on the open unit Ising chain of 2m spins, the least global trace disturbance per diamond displacement on the first m spins decays exponentially in m, excluding faster decay.
+Read science/growing-endpoints.md for the proof, learning/WATROUS_BRIDGE.md for the exercise and verification/README.md for the check.
